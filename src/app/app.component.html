@@ -1,0 +1,19 @@
+<div *ngIf="showFilterPanel" class="topic">Selected post:</div>
+
+<div *ngIf="showFilterPanel" class="filters">
+  <label for="filterText">Filter by title</label>
+  <input id="filterText" />
+
+  <input type="checkbox" id="filterAvailable" />
+  <label for="filterAvailable">Only published</label>
+</div>
+
+<!-- The above section is needed only for Part 3+ -->
+<div class="main-container">
+  <app-card
+    [title]="'Dummy Title'"
+    [description]="
+      'This is the post description Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+    "
+  ></app-card>
+</div>

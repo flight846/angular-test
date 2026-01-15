@@ -1,0 +1,23 @@
+.topic {
+  font-family: Lato;
+  font-size: 20px;
+  margin: auto;
+  text-align: center;
+}
+
+.filters {
+  background-color: darkgray;
+  padding: 20px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  #filterAvailable {
+    margin-left: 50px;
+  }
+  #filterText {
+    margin-left: 10px;
+  }
+}
+
