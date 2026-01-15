@@ -6,10 +6,11 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./card.component.scss'],
   standalone: true,
 })
+
 export class CardComponent {
   @Input()
   public title: string = '';
 
   @Input()
-  public description: string = '';
+  public body: string = '';
 }

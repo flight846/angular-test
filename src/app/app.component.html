@@ -1,19 +1,30 @@
-<div *ngIf="showFilterPanel" class="topic">Selected post:</div>
+<div class="topic">Selected post:</div>
 
-<div *ngIf="showFilterPanel" class="filters">
-  <label for="filterText">Filter by title</label>
-  <input id="filterText" />
+@if (showFilterPanel) {
+  <div class="filters">
+    <label for="filterText">Filter by title</label>
+    <input id="filterText" [(ngModel)]="filterTitle"/>
 
-  <input type="checkbox" id="filterAvailable" />
-  <label for="filterAvailable">Only published</label>
-</div>
+    <input type="checkbox" [(ngModel)]="onlyPublished" id="filterAvailable" />
+    <label for="filterAvailable">Only published</label>
+  </div>
+}
 
-<!-- The above section is needed only for Part 3+ -->
-<div class="main-container">
-  <app-card
-    [title]="'Dummy Title'"
-    [description]="
-      'This is the post description Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
-    "
-  ></app-card>
-</div>
+@if (loading) {
+  <div class="state">Loading...</div>
+}
+
+@if (!loading && errorMsg) {
+  <div class="state error">{{ errorMsg }}</div>
+}
+
+@if (!loading && !errorMsg) {
+  <div class="grid">
+    @for (post of displayedPosts; track $index) {
+      <app-card
+        [title]="post.title"
+        [body]="post.body"
+      ></app-card>
+    }
+  </div>
+}
